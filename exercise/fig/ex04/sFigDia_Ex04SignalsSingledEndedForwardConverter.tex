@@ -1,177 +1,164 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% SignalsForwardConverterWithAsymHalfBridge
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\begin{solutionfigure}[htb]
+\begin{solutionfigure}[htbp]
 	\centering
-	\begin{tikzpicture}
-		\begin{axis}[
-				domain=0:15,
-				% x/y range adjustment
-				xmin=0, xmax=1.1,
-				ymin=-10, ymax=650,
-				samples=200,
-				axis y line=center,
-				axis x line=middle,
-				extra y ticks=0,
-				% Label text
-				xlabel={$t \cdot f_\mathrm{s}$},,
-				ylabel={$u_\text{T}(t)/\mathrm{V}$},
-				% Label adjustment
-				x label style={at={(axis description cs:1,0)},anchor=west},
-				y label style={at={(axis description cs:-.05,1)},anchor=south},
-				width=0.6\textwidth,
-				height=0.3\textwidth,
-				% x-Ticks
-				xtick={0,0.2,0.4,0.6,0.8,1},
-				xticklabels={0,0.2,0.4,0.6,0.8,1},
-				xticklabel style = {anchor=north},
-				% y-Ticks
-				ytick={600,500,400,300,200,100,0},
-				yticklabels={600,,400,,200,,0},
-				yticklabel style = {anchor=east},
-				% Grid layout
-				grid=both,
-				grid style={line width=.1pt, draw=gray!10},
-				major grid style={line width=.2pt,draw=gray!50},
-				thick
-			]
-			%UT at U1=360V
-			\addplot[signalalpha,mark=none,solid] coordinates{
-					(0, 0)
-					(0.26, 0)
-					(0.26, 600)
-					(0.65, 600)
-					(0.65, 360)
-					(1,  360)
-					(1,0)
-					(1.05,0)
-				};
-			\node[signalalpha, fill=white, inner sep = 1pt, anchor = south] at (axis cs:0.5,500) {$U_{\mathrm{1}}=\SI{360}{\volt}$};
-			%UT at U1=240V
-			\addplot[signalbeta,mark=none,solid] coordinates{
-					(0, 0)
-					(0.4, 0)
-					(0.4, 400)
-					(1,  400)
-					(1,0)
-					(1.05,0)
-				};
-			\node[signalbeta, fill=white, inner sep = 1pt, anchor = south] at (axis cs:0.55,200) {$U_{\mathrm{1}}=\SI{240}{\volt}$};
-		\end{axis}
-	\end{tikzpicture}
-	\caption{Voltage at the transistor.}
-	\label{fig:ex04_VoltageAtTransistor}
-	\begin{tikzpicture}
-		\begin{axis}[
-				domain=0:15,
-				% x/y range adjustment
-				xmin=0, xmax=1.1,
-				ymin=-50, ymax=1090,
-				samples=200,
-				axis y line=center,
-				axis x line=middle,
-				extra y ticks=0,
-				% Label text
-				xlabel={$t \cdot f_\mathrm{s}$},,
-				ylabel={$i_\text{m}(t)/\SI{}{\milli\ampere}$},
-				% Label adjustment
-				x label style={at={(axis description cs:1,0)},anchor=west},
-				y label style={at={(axis description cs:-.05,1)},anchor=south},
-				width=0.6\textwidth,
-				height=0.3\textwidth,
-				% x-Ticks
-				xtick={0,0.2,0.4,0.6,0.8,1},
-				xticklabels={0,0.2,0.4,0.6,0.8,1},
-				xticklabel style = {anchor=north},
-				% y-Ticks
-				ytick={1000,800,600,400,200,0},
-				yticklabels={1000,800,600,400,200,0},
-				yticklabel style = {anchor=east},
-				% Grid layout
-				grid=both,
-				grid style={line width=.1pt, draw=gray!10},
-				major grid style={line width=.2pt,draw=gray!50},
-				thick
-			]
-			%im at U1=360V
-			\addplot[color=signaldelta,mark=none,solid] coordinates{
-					(0, 0)
-					(0.26, 0)
-					(0.26, 896)
-					(0.65, 0)
-					(1.05,0)
-				};
-			\node[signaldelta, fill=white, inner sep = 1pt, anchor = south] at (axis cs:0.2,900) {$U_{\mathrm{1}}=\SI{360}{\volt}$};
-			%im at U1=240V
-			\addplot[signalzeta,mark=none,solid] coordinates{
-					(0, 0)
-					(0.4, 0)
-					(0.4, 890)
-					(1,0)
-					(1,0)
-					(1.05,0)
-				};
-			\node[signalzeta, fill=white, inner sep = 1pt, anchor = south] at (axis cs:0.6,800) {$U_{\mathrm{1}}=\SI{240}{\volt}$};
-		\end{axis}
-	\end{tikzpicture}
-	\caption{Demagnetization current of  $N_3$.}
-	\label{fig:ex04_DemagnetizationCurrentN3}
-	\begin{tikzpicture}
-		\begin{axis}[
-				domain=0:15,
-				% x/y range adjustment
-				xmin=0, xmax=1.1,
-				ymin=-0.5, ymax=30,
-				samples=200,
-				axis y line=center,
-				axis x line=middle,
-				extra y ticks=0,
-				% Label text
-				xlabel={$t \cdot f_\mathrm{s}$},,
-				ylabel={$i_\text{D2}(t)/\SI{}{\ampere}$},
-				% Label adjustment
-				x label style={at={(axis description cs:1,0)},anchor=west},
-				y label style={at={(axis description cs:-.05,1)},anchor=south},
-				width=0.6\textwidth,
-				height=0.3\textwidth,
-				% x-Ticks
-				xtick={0,0.2,0.4,0.6,0.8,1},
-				xticklabels={0,0.2,0.4,0.6,0.8,1},
-				xticklabel style = {anchor=north},
-				% y-Ticks
-				ytick={0,5,10,15,20,25},
-				yticklabels={0,,10,,20,},
-				yticklabel style = {anchor=east},
-				% Grid layout
-				grid=both,
-				grid style={line width=.1pt, draw=gray!10},
-				major grid style={line width=.2pt,draw=gray!50},
-				thick
-			]
-			%im at U1=360V
-			\addplot[signaldelta,mark=none,solid] coordinates{
-					(0, 0)
-					(0.26, 0)
-					(0.26, 25)
-					(1,25.2)
-					(1,0.2)
-					(1.05,0)
-				};
-			\node[signaldelta, fill=white, inner sep = 1pt, anchor = south] at (axis cs:0.15,25) {$U_{\mathrm{1}}=\SI{360}{\volt}$};
-			%im at U1=240V
-			\addplot[color=signalzeta,mark=none,dashdotted] coordinates{
-					(0, 0)
-					(0.4, 0)
-					(0.4, 25)
-					(1,25)
-					(1,0)
-					(1.05,0)
-				};
-			\node[signalzeta, fill=white, inner sep = 1pt, anchor = south] at (axis cs:0.55,10) {$U_{\mathrm{1}}=\SI{240}{\volt}$};
-		\end{axis}
-	\end{tikzpicture}
-	\caption{Current through $D_2$.}
-	\label{fig:ex04_D2FreewheelingCurrent}
-\end{solutionfigure}
+	\begin{tikzpicture}[font=\small,color=black]
 
+		% Transformer turns ratio N1/N2
+		% without intermediate rounding.
+		\pgfmathsetmacro{\plotRatio}
+		{240*0.4/(5+0.4*0.4)}
+
+		% Duty cycles for both input voltages.
+		\pgfmathsetmacro{\plotDa}{0.4}
+		\pgfmathsetmacro{\plotDb}
+		{5/(360/\plotRatio-0.4)}
+
+		% End of demagnetization for U1 = 360 V.
+		% For U1 = 240 V, demagnetization ends at t/Ts = 1.
+		\pgfmathsetmacro{\plotEndB}{2.5*\plotDb}
+
+		% Peak demagnetization currents in mA.
+		% Lm = 14.9 mH, fs = 48 kHz, N3/N1 = 1.5.
+		\pgfmathsetmacro{\plotIthreeA}
+		{240*\plotDa/(14.9*48*1.5)*1000}
+		\pgfmathsetmacro{\plotIthreeB}
+		{360*\plotDb/(14.9*48*1.5)*1000}
+
+		\begin{groupplot}[
+				group style={
+						group size=1 by 3,
+						vertical sep=4mm,
+						xticklabels at=edge bottom
+					},
+				width=0.76\linewidth,
+				height=3cm,
+				scale only axis,
+				xmin=0,
+				xmax=1,
+				enlarge x limits=false,
+				xtick={
+						0,\plotDb,\plotDa,\plotEndB,1
+					},
+				xticklabels={
+						$0$,
+						$D_\mathrm{min}$,
+						$D_\mathrm{max}$,
+						$2.5D_\mathrm{min}$,
+						$1$
+					},
+				grid=major,
+				major grid style={
+						draw=shadecolor,
+						thin
+					},
+				axis line style={black},
+				tick style={black},
+				tick label style={black},
+				label style={black},
+				every axis plot/.append style={
+						mark=none,
+						thick
+					}
+			]
+
+			% -------------------------------------
+			% Transistor voltage
+			% -------------------------------------
+
+			\nextgroupplot[
+				ylabel={$u_\mathrm{T}(t)/\mathrm{V}$},
+				ymin=-30,
+				ymax=660,
+				ytick={0,200,400,600},
+				legend style={
+						at={(0.5,1.04)},
+						anchor=south,
+						legend columns=2,
+						draw=none,
+						font=\footnotesize
+					}
+			]
+
+			% U1 = 360 V
+			\addplot[signalalpha] coordinates {
+					(0,0)
+					(\plotDb,0)
+					(\plotDb,600)
+					(\plotEndB,600)
+					(\plotEndB,360)
+					(1,360)
+				};
+			\addlegendentry{$U_1=\SI{360}{\volt}$}
+
+			% U1 = 240 V
+			\addplot[signalalpha,densely dashed] coordinates {
+					(0,0)
+					(\plotDa,0)
+					(\plotDa,400)
+					(1,400)
+				};
+			\addlegendentry{$U_1=\SI{240}{\volt}$}
+
+			% -------------------------------------
+			% Demagnetization winding current
+			% -------------------------------------
+
+			\nextgroupplot[
+				ylabel={$i_3(t)/\mathrm{mA}$},
+				ymin=-5,
+				ymax=105,
+				ytick={0,25,50,75,100}
+			]
+
+			% U1 = 360 V
+			\addplot[signaldelta] coordinates {
+					(0,0)
+					(\plotDb,0)
+					(\plotDb,\plotIthreeB)
+					(\plotEndB,0)
+					(1,0)
+				};
+
+			% U1 = 240 V
+			\addplot[signaldelta,densely dashed] coordinates {
+					(0,0)
+					(\plotDa,0)
+					(\plotDa,\plotIthreeA)
+					(1,0)
+				};
+
+			% -------------------------------------
+			% Freewheeling diode current
+			% -------------------------------------
+
+			\nextgroupplot[
+				ylabel={$i_\mathrm{D2}(t)/\mathrm{A}$},
+				xlabel={$t/T_\mathrm{s}$},
+				ymin=-2,
+				ymax=30,
+				ytick={0,10,20,25}
+			]
+
+			% U1 = 360 V
+			\addplot[signaldelta] coordinates {
+					(0,0)
+					(\plotDb,0)
+					(\plotDb,25)
+					(1,25)
+				};
+
+			% U1 = 240 V
+			\addplot[signaldelta,densely dashed] coordinates {
+					(0,0)
+					(\plotDa,0)
+					(\plotDa,25)
+					(1,25)
+				};
+
+		\end{groupplot}
+	\end{tikzpicture}
+	\caption{Transistor voltage, demagnetization winding
+		current and freewheeling diode current of the
+		single-ended forward converter at minimum and
+		maximum input voltage. The output inductor current ripple is neglected.}
+	\label{fig:ex04-single-ended-forward-waveforms}
+\end{solutionfigure}

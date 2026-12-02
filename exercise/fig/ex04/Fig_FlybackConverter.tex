@@ -5,14 +5,14 @@
 \begin{figure}[htb]
 	\begin{center}
 		\begin{circuitikz}[european currents,european resistors,american inductors]
-			\draw (0.5,0) to [short] ++(0.5,0)
-			to [diode, l=$D$]  ++(1.0,0)
-			to [short, -, i=$i_2(t)$] ++(1.0,0)
-			to [open, V=$U_2(t)$, voltage = straight] ++(0,-2) coordinate (A)
-				(-0.5,0) to [short, -, i_<=$i_1(t)$] ++(-1.5,0)
-				to [open, V_=$U_1(t)$, voltage = straight] ++(0,-3.75) coordinate (B)
+			\draw (0.5,0) to [short] ++(1.5,0) coordinate (S)
+				to [diode, l_=$D$, v^=$u_\mathrm{D}(t)$, voltage=straight]  ++(1.25,0)
+				to [short, -, i=$i_2(t)$] ++(1.0,0)
+				to [open, V=$U_2$, voltage = straight] ++(0,-2) coordinate (A)
+				(-0.5,0) to [short, -, i_<=$i_1(t)$] ++(-2,0)
+				to [open, V_=$U_1$, voltage = straight] ++(0,-3.75) coordinate (B)
 				(-0.5,0) to [inductor, n=l1] ++(0,-2)
-				to [Tnpn, n=npn1, mirror] ++(0,-1.75) coordinate (C)
+				to [Tnpn, n=npn1, invert] ++(0,-1.75) coordinate (C)
 				(0.5,0) to [inductor, n=l2, mirror] ++(0,-2) coordinate (D)
 				(D) to [short, -] (A)
 				(C) to [short, -] (B);
@@ -22,6 +22,8 @@
 			\draw (l1.midtap) node[left]{$N_1$}
 			(l2.midtap) node[right]{$N_2$};
 			\draw[double, double distance=3pt, thick] let \p1=(l1.core west), \p2=(l2.core east) in (\x1/2+\x2/2, \y1) -- (\x1/2+\x2/2, \y2);
+			\draw[->] ([shift={(0.25,-0.25)}]npn1.D) -- node[right] {$u_\mathrm{T}(t)$} ([shift={(0.25,0.25)}]npn1.S);
+			\draw ([shift={(-0.75,0)}]S) to [open, v^=$u_\mathrm{s}(t)$, voltage = straight] ++(0,-2);
 		\end{circuitikz}
 	\end{center}
 	\caption{Flyback converter topology.}
