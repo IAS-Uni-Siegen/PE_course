@@ -180,12 +180,12 @@ A flyback converter with an input voltage range $U_\mathrm{1} = \SI{300}{\volt} 
 \end{solutionblock}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Task 2: Forward converter with asymmetric half-bridge
+%% Task 2: Forward converter with asymmetrical full bridge
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\task{Forward converter with asymmetric half-bridge}
+\task{Forward converter with asymmetrical full bridge}
 
-A forward converter with an asymmetric half-bridge is shown in \autoref{fig:ex04_ForwardConverterWithAsymHalfBridge}.
+A forward converter with an asymmetrical full bridge is shown in \autoref{fig:ex04_ForwardConverterWithAsymHalfBridge}.
 The converter operates in steady-state conditions and all components are idealized as well as lossless. The input and output voltages are ideally constant. The same signal controls the transistors. The output stage is operated in continuous conduction mode (CCM).
 
 \input{./fig/ex04/Fig_ForwardConverterWithAsymHalfBridge}
@@ -506,14 +506,14 @@ The output inductance $L$ is dimensioned so that the converter operates in conti
 \begin{solutionblock}
 	During the switch-on interval, diode $D_2$ blocks. Considering the forward voltage of diode $D_1$, the maximum blocking voltage of $D_2$ is given by
 	\begin{equation}
-		u_\mathrm{D_2,max}
+		u_\mathrm{D_2,max} =  \max\left\{\left\|u_\mathrm{D_2}\right\|\right\}
 		= \frac{N_2}{N_1}U_{1,\mathrm{max}}
 		- U_\mathrm{D_1,f}
 		= \SI{18.95}{\volt}.
 	\end{equation}
 	The maximum blocking voltage of diode $D_1$ occurs during demagnetization, when the secondary winding voltage is negative. Hence,
 	\begin{equation}
-		u_\mathrm{D_1,max}  = \frac{N_2}{N_3}U_{1,\mathrm{max}}  = \frac{N_2}{N_1}\frac{N_1}{N_3}U_{1,\mathrm{max}} =\SI{12.90}{\volt}.
+		u_\mathrm{D_1,max}  = \max\left\{\left\|u_\mathrm{D_1}\right\|\right\}=\frac{N_2}{N_3}U_{1,\mathrm{max}}  = \frac{N_2}{N_1}\frac{N_1}{N_3}U_{1,\mathrm{max}} =\SI{12.90}{\volt}.
 	\end{equation}
 	Both maximum blocking voltages are reached at the maximum input voltage.
 \end{solutionblock}
@@ -532,7 +532,7 @@ The output inductance $L$ is dimensioned so that the converter operates in conti
 	\end{equation}
 	Considering the $10\,\%$ cap, the maximum allowed magnetizing current results in
 	\begin{equation}
-		\hat{i}_\mathrm{m}=\overline{i}'_\mathrm{L}	=\SI{1.34}{\ampere} \cdot 0.1 =\SI{0.1344}{\ampere}.
+		\hat{i}_\mathrm{m}=\overline{i}'_\mathrm{L}\cdot 0.1	=\SI{1.34}{\ampere} \cdot 0.1 =\SI{0.1344}{\ampere}.
 		\label{eq:ex04magnetizationcurrent}
 	\end{equation}
 	The peak magnetizing current $\hat{i}_\mathrm{m}$ equals the ripple current $\Delta{i}_\mathrm{m}$ since the magnetizing inductance must be fully demagnetized at the end of a switching period. Evaluating the current rise during the turn-on interval delivers
@@ -543,7 +543,7 @@ The output inductance $L$ is dimensioned so that the converter operates in conti
 	Using \eqref{eq:ex04magnetizationcurrent} and solving \eqref{eq:ex04ripplemagnetizationcurrent}
 	with respect to $L_\mathrm{m}$ for the worst-case / maximum duty cycle yields
 	\begin{equation}
-		L_\mathrm{m}= \frac{D_\mathrm{max} \cdot U_\mathrm{1}}{\hat{i}_\mathrm{m} \cdot f_\mathrm{s}}
+		L_\mathrm{m}= \frac{D_\mathrm{max} \cdot U_\mathrm{1,min}}{\hat{i}_\mathrm{m} \cdot f_\mathrm{s}}
 		= \frac{0.4 \cdot \SI{240}{\volt}}{\SI{0.1344}{\ampere} \cdot \SI{48}{\kilo\hertz}}=\SI{14.9}{\milli\henry}.
 	\end{equation}
 \end{solutionblock}
@@ -680,8 +680,8 @@ The output inductance $L$ is dimensioned so that the converter operates in conti
 		U_1D=\frac{N_1}{N_2}
 		\left(U_2+DU_\mathrm{D1,f}\right).
 	\end{equation}
-	Thus, for an ideal diode ($U_\mathrm{D1,f}=0$),	the product $U_1D$ and, consequently, the peak magnetizing
-	current would be independent of the input voltage.	The maximum peak magnetizing current occurs at the
+	Thus, for an ideal diode ($U_\mathrm{D_1,f}=0$),	the product $U_1D$ and, consequently, the peak magnetizing
+	current would be independent of the input voltage (since we assume that for varying input voltages $U_1$, the duty cycle $D$ would be adjusted accordingly).	The maximum peak magnetizing current occurs at the
 	minimum input voltage and satisfies the design requirement
 	from the previous subtask:
 	\begin{equation}

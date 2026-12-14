@@ -2564,7 +2564,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}
 	\frametitle{PFC rectifier with boost converter: capacitor sizing}
-	Based on the previous assumption $\overline{u}_2(t)\approx U_2$, the question is how the output capacitor $C$ must be sized to keep the low-frequency voltage ripple within acceptable bounds. For a lossless converter with negligible change of the inductor energy, the switching-period averaged output power is approximately:
+	Based on the previous assumption $\overline{u}_2(t)\approx U_2$, the question is how the output capacitor $C$ must be sized to keep the  \hl{low-frequency voltage ripple} within acceptable bounds. For a lossless converter with negligible change of the inductor energy, the switching-period averaged output power is approximately:
 	\begin{equation*}
 		\overline{p}_2(t)\approx\overline{p}_1(t)=\langle u_1(t)i_1(t)\rangle_{T_\mathrm{s}}\approx u_1(t)\overline{i}_1(t).
 	\end{equation*}\pause
@@ -2587,7 +2587,7 @@
 	\begin{equation}
 		\onslide<1->{i_2^{(2)}(t)\approx\frac{p_2^{(2)}(t)}{U_2}}\onslide<2->{=-\frac{\hat{u}_1\hat{i}_1}{2U_2}\cos(2\omega t)}\onslide<3->{=-\frac{\overline{p}_2}{U_2}\cos(2\omega t).}
 	\end{equation}
-	\onslide<4->{With constant $I_0$, $\overline{i}_\mathrm{C}(t)\approx i_2^{(2)}(t)$.}\onslide<5->{ In periodic steady state, the resulting voltage component is
+	\onslide<4->{With constant $I_0$, $\overline{i}_\mathrm{C}(t)\approx i_2^{(2)}(t)$ follows.}\onslide<5->{ In periodic steady state, the resulting voltage component is
 			\begin{equation}
 				u_2^{(2)}(t)\approx\frac{1}{C}\int \overline{i}_\mathrm{C}(t)\,\mathrm{d}t
 				=-\underbrace{\frac{\overline{p}_2}{2\omega CU_2}}_{\hat{u}_2^{(2)}}\sin(2\omega t),
@@ -2740,7 +2740,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}
 	\frametitle{M3U rectifier with output filter}
-	To filter both the output voltage and current, an output filter can be added to the M3U rectifier circuit (\figref{fig:M3U_topology_filter}). The filter consists of a series inductor $L$ and a capacitor $C$ in parallel. \onslide<2->{In \hl{steady state} (assuming continuous inductor current and ideal sources/diodes)
+	To filter both the output voltage and current, an \hl{output filter} can be added to the M3U rectifier circuit (\figref{fig:M3U_topology_filter}). The filter consists of a series inductor $L$ and a capacitor $C$ in parallel. \onslide<2->{In \hl{steady state} (assuming continuous inductor current and ideal sources/diodes)
 			\begin{equation}
 				\overline{u}_\mathrm{C} = \overline{u}_2 = \frac{3\sqrt{3}}{2\pi}\hat{u}_1
 			\end{equation}
@@ -2824,7 +2824,7 @@
 			\draw [dashed] (a) -- (b);
 			\node[below, fill=white, inner sep=2pt] at (c) {$\omega t_1$};
 		\end{tikzpicture}
-		\caption{M3U characteristic voltage and current curves considering an idealized output filter with $u_\mathrm{C}(t)=\overline{u}_2=\mbox{const.}$}
+		\caption{M3U characteristic voltage and current curves considering an idealized output filter with $u_\mathrm{C}(t)=\overline{u}_2=\mbox{const.}$ (i.e., infinite capacitance) and continuous inductor current}
 		\label{fig:M3U_characteristic_curves_filtered}
 	\end{figure}
 \end{frame}

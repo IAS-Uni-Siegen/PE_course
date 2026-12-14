@@ -71,13 +71,13 @@
 			(jLtsv) ++(0.5,0) node[currarrow](IS){}
 			(IS)  node[anchor=south,color=black]{$i_\mathrm{s}(t)$}
 			% Add D1
-			(jLtsv) to  [D,l^=$D_\mathrm{1}$] ++ (3,0) coordinate (jD1k)
+			(jLtsv) to  [short] ++(0.75,0) to [D,l_=$D_\mathrm{1}$, v^=$u_\mathrm{D_1}(t)$, voltage=straight] ++ (1.5,0) to  [short] ++(0.75,0) coordinate (jD1k)
 				% Add junction point for D2k
 				(jD1k)  to [short,-*] ++(0,0) coordinate (jD2k)
 			% Add junction point for D2a
 			(jD2k)  ++ (0,-2) coordinate (jD2a)
 				% Add diode D2
-				(jD2a) to  [D,l^=$D_\mathrm{2}$]  (jD2k)
+				(jD2a) to  [D,l=$D_\mathrm{2}$, v_=$u_\mathrm{D_2}(t)$, voltage=straight]  (jD2k)
 				% Add inductor L4
 				(jD2k) to [L,l=$L$,n=L1] ++(3,0) coordinate (jU2v)
 				% Add arrow and Text
