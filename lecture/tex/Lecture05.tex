@@ -19,7 +19,7 @@
 				      \begin{itemize}
 					      \item Identical to diode
 				      \end{itemize}
-				\item<2-> Turn-on: via gate signal
+				\item<2-> Turn-on: via gate signal (if forward voltage is present)
 				\item<3-> Turn off: via current drop below holding current \\(i.e., depends on load characteristics and input voltage)
 			\end{itemize}
 			\vspace{-0.7cm}
@@ -86,8 +86,7 @@
 		\begin{subfigure}{0.45\textwidth}
 			\centering
 			\includegraphics[height=0.45\textheight]{fig/lec05/Thyristor_example_02.jpg}
-			\caption{Left: \SI{800}{\volt}/\SI{100}{\ampere}; right: \SI{800}{\volt}/\SI{13}{\ampere} (source: \href{https://de.wikipedia.org/wiki/Datei:Thyristors_thyristoren.jpg}{Wikimedia Commons}, Julo, \href{https://creativecommons.org/licenses/by-sa/3.0/deed.de}{CC0~BY-SA~3.0})}
-			\vspace{1em}
+			\caption{Left: \SI{800}{\volt}/\SI{100}{\ampere}; right: \SI{800}{\volt}/\SI{13}{\ampere} (source: \href{https://de.wikipedia.org/wiki/Datei:Thyristors_thyristoren.jpg}{Wikimedia Commons}, Thuringius, \href{https://creativecommons.org/licenses/by-sa/3.0/deed.de}{CC~BY-SA~3.0})}
 		\end{subfigure}
 		\caption{Thyristor examples with different voltage and current ratings}
 		\label{fig:thyristor_examples}
@@ -208,7 +207,7 @@
 	\begin{equation}
 		\onslide<1->{\overline{u}_2 = \frac{1}{2\pi} \int_{\alpha}^{\pi} \hat{u}_1 \sin(\omega t) \mathrm{d} \omega t} \onslide<2->{= \frac{\hat{u}_1}{2\pi} \left[ -\cos(\omega t) \right]_{\alpha}^{\pi} = \frac{\hat{u}_1}{2\pi} \left( 1 + \cos(\alpha) \right).}
 	\end{equation}
-	\onslide<2->{Here, $\alpha$ denotes the phase angle at which the thyristor is triggered (aka \hl{firing angle}).} \onslide<3->{In the M1C case, the \hl{feasible range} for $\alpha$ is $[0,\pi]$ as the thyristor requires a positive forward voltage to start conducting, that is, if $u_\mathrm{T}<0$ a firing impulse would not change its conduction state.} \onslide<4->{The \hl{RMS value} of the output voltage is given by}
+	\onslide<2->{Here, $\alpha$ denotes the phase angle at which the thyristor is triggered (aka \hl{firing angle}).} \onslide<3->{In the M1C case (with resistive load), the \hl{feasible range} for $\alpha$ is $[0,\pi]$ as the thyristor requires a positive forward voltage to start conducting, that is, if $u_\mathrm{T}<0$ a firing impulse would not change its conduction state.} \onslide<4->{The \hl{RMS value} of the output voltage is given by}
 	\begin{equation}
 		\onslide<4->{ U_2 = \sqrt{\frac{1}{2\pi} \int_{\alpha}^{\pi} \hat{u}_1^2 \sin^2(\omega t) \mathrm{d} \omega t}}\onslide<5->{ =   \ldots = \frac{\hat{u}_1}{2} \sqrt{\frac{\pi - \alpha + \sin(\alpha)\cos(\alpha)}{\pi}}.}
 	\end{equation}
@@ -224,8 +223,8 @@
 	\begin{equation}
 		\begin{split}
 			\onslide<1->{a^{(0)} & = \frac{1}{\pi} \int_0^{2\pi} u_2(t) \mathrm{d} \omega t = \frac{1}{\pi} \int_{\alpha}^{\pi} \hat{u}_1 \sin(\omega t) \mathrm{d}\omega t} \onslide<2->{= 2 \overline{u}_2= \frac{\hat{u}_1}{\pi}(1+\cos(\alpha)),} \\
-			\onslide<3->{a^{(k)} & = \frac{1}{\pi} \int_{0}^{2\pi} u_2(t) \cos(k\omega t) \mathrm{d}\omega t  = \frac{1}{\pi} \int_{\alpha}^{\pi} \hat{u}_1 \sin(\omega t) \cos(k\omega t) \mathrm{d}\omega t}\onslide<4->{=\ldots}                   \\ & \onslide<4->{=  \begin{cases}\frac{\hat{u}_1}{\pi}\frac{2}{1-k^2}, & k=1\\ \frac{1}{2\pi} \left( \frac{\cos(\alpha(k-1)) + \cos(k\pi)}{k-1} - \frac{\cos(\alpha(k+1)) + \cos(k\pi)}{k+1} \right), & k \geq 2. \end{cases} }\\
-			\onslide<5->{b^{(k)} & = \frac{1}{\pi} \int_{0}^{2\pi} u_2(t) \sin(k\omega t) \mathrm{d}\omega t = \frac{1}{\pi} \int_{\alpha}^{\pi} \hat{u}_1 \sin(\omega t) \sin(k\omega t) \mathrm{d}\omega t}\onslide<6->{=\ldots}                    \\ &\onslide<6->{= \begin{cases} \frac{-\alpha + \pi + \cos(\alpha)\sin(\alpha)}{2\pi}, & k =1,\\ \frac{1}{2\pi} \left( \frac{\sin(\alpha(k-1)) + \sin(k\pi)}{k-1} - \frac{\sin(\alpha(k+1)) + \sin(k\pi)}{k+1} \right), & k \geq 2. \end{cases}}
+			\onslide<3->{a^{(k)} & = \frac{1}{\pi} \int_{0}^{2\pi} u_2(t) \cos(k\omega t) \mathrm{d}\omega t  = \frac{1}{\pi} \int_{\alpha}^{\pi} \hat{u}_1 \sin(\omega t) \cos(k\omega t) \mathrm{d}\omega t}\onslide<4->{=\ldots}                   \\ & \onslide<4->{= \frac{\hat{u}_1}{2\pi}\begin{cases}-\sin^2(\alpha), & k=1,     \\[3pt]\frac{\cos(\alpha(k+1))+\cos(k\pi)}{k+1}-\frac{\cos(\alpha(k-1))+\cos(k\pi)}{k-1},& k\geq 2,\end{cases} }\\
+			\onslide<5->{b^{(k)} & = \frac{1}{\pi} \int_{0}^{2\pi} u_2(t) \sin(k\omega t) \mathrm{d}\omega t = \frac{1}{\pi} \int_{\alpha}^{\pi} \hat{u}_1 \sin(\omega t) \sin(k\omega t) \mathrm{d}\omega t}\onslide<6->{=\ldots}                    \\ &\onslide<6->{= \frac{\hat{u}_1}{2\pi}\begin{cases}\pi-\alpha+\sin(\alpha)\cos(\alpha), & k=1,     \\[3pt]\frac{\sin(\alpha(k+1))}{k+1}-\frac{\sin(\alpha(k-1))}{k-1}, & k\geq 2. \end{cases}}
 		\end{split}
 		\label{eq:u2_M1C_Fourier}
 	\end{equation}
@@ -334,7 +333,7 @@
 			\begin{equation*}
 				\frac{\hat{u}_\mathrm{s}}{\hat{u}_1} = \frac{1}{2}\frac{N_2}{N_1}.
 			\end{equation*}}%
-	\onslide<6->{It should be noted that in the case of a resistive load, the M2C's output voltage is always positive for the feasible firing angle range $\alpha \in [0,\pi]$.}
+	\onslide<6->{It should be noted that in the case of a resistive load, the M2C's output voltage is always positive (or at least nonnegative) for the feasible firing angle range $\alpha \in [0,\pi]$.}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -357,11 +356,11 @@
 				to [crossing, -*, mirror] (C1)
 				to [short] ++(0.5,0) coordinate (us)
 				to [L, l=$L$] ++(2,0)
-				to [short] ++(0.5,0) coordinate (D)
+				to [short, i=$i_\mathrm{L}(t)$, current/distance=0] ++(0.5,0) coordinate (D)
 				to [short, i=$i_2(t)$] ++(1.5,0)
 				to [open, v^= $u_2(t)$, voltage = straight, o-o] (T-L2.midtap -| \tikztostart)
 				to [short] (\tikztostart -| D)
-				(D) to [C, voltage = straight, l=$C$, *-*] (T-L2.midtap -| D)
+				(D) to [C, voltage = straight, l=$C$, *-*, i>^=$i_\mathrm{C}(t)$] (T-L2.midtap -| D)
 				to [short] (T-L2.midtap);
 			\draw (us) to [open, v^=$u_\mathrm{s}(t)$, voltage = straight] (T-L2.midtap -| us);
 			\draw let \p1 = (B1), \p2 = (T-L2.midtap) in (\x1 + 0.5cm, \y1) to [open, v^=${u_\mathrm{s,1}(t)}$, voltage = straight] (\x1 + 0.5cm, \y2);
@@ -503,7 +502,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[c]
 	\frametitle{M2C converter with an output filter (cont.)}
-	\onslide<1->{Due to the output filter, the secondary voltage $u_\mathrm{s}(t)$ can become negative since the current flow is maintained by the inductor and, therefore, a thyristor is remaining in the conducting state (until the next thyristor is triggered). The \hl{average output voltage in CCM (and BCM)} is given by}
+	\onslide<1->{Due to the output filter, the switch-node voltage $u_\mathrm{s}(t)$ can become negative since the current flow is maintained by the inductor and, therefore, a thyristor is remaining in the conducting state (until the next thyristor is triggered). The \hl{average output voltage in CCM (and BCM)} is given by}
 	\begin{equation}
 		\begin{split}
 			\onslide<1->{\overline{u}_2 & = \frac{1}{\pi} \int_{\alpha}^{\alpha+\pi} \hat{u}_\mathrm{s} \sin(\omega t) \mathrm{d} \omega t} \onslide<2->{= \frac{\hat{u}_\mathrm{s}}{\pi} \left[ -\cos(\omega t) \right]_{\alpha}^{\alpha+\pi} = \frac{\hat{u}_\mathrm{s}}{\pi} \left(-\cos(\alpha+\pi) +\cos(\alpha)\right) \\
@@ -511,12 +510,20 @@
 		\end{split}
 		\label{eq:u2_avg_M2C_CCM}
 	\end{equation}
-	\onslide<3->{In \hl{DCM} the \hl{conduction interval} $\beta$ is less than $\pi$ and the \hl{average output voltage} is given by}
+	\onslide<3->{In \hl{DCM} ($0<\beta<\pi$), we have $u_\mathrm{s}(t)=\overline{u}_2$ (assuming nearly constant output voltage) during the zero-current interval. Since $\overline{u}_\mathrm{L}=0$ in steady state, the average output voltage is given by}
 	\begin{equation}
-		\begin{split}
-			\onslide<3->{\overline{u}_2 & = \frac{1}{\pi} \int_{\alpha}^{\alpha+\beta} \hat{u}_\mathrm{s} \sin(\omega t) \mathrm{d} \omega t} \onslide<4->{= \frac{\hat{u}_\mathrm{s}}{\pi} \left[ -\cos(\omega t) \right]_{\alpha}^{\alpha+\beta} = \frac{\hat{u}_\mathrm{s}}{\pi} \left(\cos(\alpha)-\cos(\alpha+\beta)\right)} \\
-			\onslide<5->{               & = \hat{u}_\mathrm{s}\frac{2}{\pi}\sin\left(\frac{\beta}{2}\right)\sin\left(\alpha + \frac{\beta}{2}\right).}
-		\end{split}
+		\begin{aligned}
+			\overline{u}_2 = \overline{u}_\mathrm{s}
+			 & = \frac{1}{\pi}\left(
+			\int_\alpha^{\alpha+\beta}
+			\hat{u}_\mathrm{s}\sin(\omega t)\,\mathrm{d}\omega t
+			+\int_{\alpha+\beta}^{\alpha+\pi}\overline{u}_2\,\mathrm{d}\omega t
+			\right)                                       = \frac{\hat{u}_\mathrm{s}}{\beta}
+			\left(\cos(\alpha)-\cos(\alpha+\beta)\right) \\
+			 & = \frac{2\hat{u}_\mathrm{s}}{\beta}
+			\sin\left(\frac{\beta}{2}\right)
+			\sin\left(\alpha+\frac{\beta}{2}\right).
+		\end{aligned}
 	\end{equation}
 \end{frame}
 
@@ -525,7 +532,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[c]
 	\frametitle{M2C converter with an active load}
-	\onslide<1->{Analyzing \eqref{eq:u2_avg_M2C_CCM} for the feasible firing angle range $\alpha \in [0,\pi]$ reveals
+	\onslide<1->{Analyzing \eqref{eq:u2_avg_M2C_CCM} for the (idealized) feasible firing angle range $\alpha \in [0,\pi]$ reveals
 	\begin{equation}
 		\overline{u}_2 \begin{cases}
 			\geq 0, & \alpha \in [0,\pi/2],   \\
@@ -587,8 +594,8 @@
 				\draw[->] (axis cs:pi,0) -- node[above]{$\alpha$} (axis cs:pi+\a,0);
 				\addplot[domain=0:2*pi, samples=50, signalgamma, dashed]{sin(deg(x))};
 				\addplot[domain=0:2*pi, samples=50, signalbeta, dashed]{-sin(deg(x))};
-				\node at (axis cs:pi*1/4,0.75) [signalgamma, fill=white,inner sep=1pt] {$u_{s,2}$};
-				\node at (axis cs:pi*5/4,0.75) [signalbeta, fill=white,inner sep=1pt] {$u_{s,1}$};
+				\node at (axis cs:pi*1/4,0.75) [signalgamma, fill=white,inner sep=1pt] {$u_{s,1}$};
+				\node at (axis cs:pi*5/4,0.75) [signalbeta, fill=white,inner sep=1pt] {$u_{s,2}$};
 				\addplot[shadecolor, opacity=0.3] fill between[of=A1 and avg1, soft clip={domain=0:pi}];
 				\addplot[shadecolor, opacity=0.3] fill between[of=B1 and avg1, soft clip={domain=pi:2*pi}];
 
@@ -601,8 +608,8 @@
 				\draw[->] (axis cs:pi,0) -- node[above]{$\alpha$} (axis cs:pi+\a,0);
 				\addplot[domain=0:2*pi, samples=50, signalgamma, dashed]{sin(deg(x))};
 				\addplot[domain=0:2*pi, samples=50, signalbeta, dashed]{-sin(deg(x))};
-				\node at (axis cs:pi*1/4,0.75) [signalgamma, fill=white,inner sep=1pt] {$u_{s,2}$};
-				\node at (axis cs:pi*5/4,0.75) [signalbeta, fill=white,inner sep=1pt] {$u_{s,1}$};
+				\node at (axis cs:pi*1/4,0.75) [signalgamma, fill=white,inner sep=1pt] {$u_{s,1}$};
+				\node at (axis cs:pi*5/4,0.75) [signalbeta, fill=white,inner sep=1pt] {$u_{s,2}$};
 				\addplot[shadecolor, opacity=0.3, visible on=<2->] fill between[of=A2 and avg2, soft clip={domain=0:pi}];
 				\addplot[shadecolor, opacity=0.3, visible on=<2->] fill between[of=B2 and avg2, soft clip={domain=pi:2*pi}];
 
@@ -612,8 +619,8 @@
 				\node at (axis cs:pi,\ucdcm) [anchor=north, fill = white, inner sep = 2pt] {$\overline{u}_2$};
 				\addplot[domain=0:2*pi, samples=50, signalgamma, dashed]{sin(deg(x))};
 				\addplot[domain=0:2*pi, samples=50, signalbeta, dashed]{-sin(deg(x))};
-				\node at (axis cs:pi*1/4,0.75) [signalgamma, fill=white,inner sep=1pt] {$u_{s,2}$};
-				\node at (axis cs:pi*5/4,0.75) [signalbeta, fill=white,inner sep=1pt] {$u_{s,1}$};
+				\node at (axis cs:pi*1/4,0.75) [signalgamma, fill=white,inner sep=1pt] {$u_{s,1}$};
+				\node at (axis cs:pi*5/4,0.75) [signalbeta, fill=white,inner sep=1pt] {$u_{s,2}$};
 				\draw[->] (axis cs:0,0) -- node[above]{$\alpha$} (axis cs:\a,0);
 				\draw[->] (axis cs:pi,0) -- node[above]{$\alpha$} (axis cs:pi+\a,0);
 				\addplot[shadecolor, opacity=0.3, visible on=<3->] fill between[of=A3 and avg3, soft clip={domain=0:2*pi}];
@@ -666,45 +673,161 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% M2C output voltage overview %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% M2C output voltage overview %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[c]
 	\frametitle{M2C output voltage overview}
 	\begin{figure}
-		\begin{tikzpicture}
+		\begin{tikzpicture}[
+				declare function={
+						mTwoCDelta(\b)=ifthenelse(\b<0.05,\b/6,
+						rad(atan(2/max(\b,0.05)
+						-cot(deg(max(\b,0.05)/2)))));
+						mTwoCLo(\b)=pi/2-\b/2+mTwoCDelta(\b);
+						mTwoCHi(\b)=3*pi/2-\b/2-mTwoCDelta(\b);
+						mTwoCU(\a,\b)=pi/\b*sin(deg(\b/2))
+						*sin(deg(\a+\b/2));
+					}
+			]
+			% Boundary angles for beta=pi and beta at alpha=pi.
+			\pgfmathsetmacro{\alphaLo}{mTwoCLo(pi)}
+			\pgfmathsetmacro{\alphaHi}{mTwoCHi(pi)}
+			\def\betaCrit{2.33112237} % tan(betaCrit/2)=betaCrit
 			\begin{axis}[
 					width=0.55\textwidth,
-					height=0.8\textheight,
+					height=0.76\textheight,
 					axis x line=bottom,
 					axis y line=left,
 					xmin=0, xmax=pi,
-					ymin=-1.0005, ymax=1.05,
-					xtick={0, pi/4, pi/2, 3*pi/4, pi},
-					xticklabels={$0$,$\frac{1}{4}\pi$, $\frac{1}{2}\pi$, $\frac{3}{4}\pi$, $\pi$},
-					ytick={-1, -3/4, -1/2, -1/4, 0, 1/4, 1/2, 3/4, 1},
+					ymin=-1.25, ymax=1.65,
+					xtick={0,pi/4,pi/2,3*pi/4,pi},
+					xticklabels={$0$,$\frac{1}{4}\pi$,
+							$\frac{1}{2}\pi$,$\frac{3}{4}\pi$,$\pi$},
+					ytick={-1,-1/2,0,1/2,1,3/2},
 					grid=both,
-					xlabel = {$\alpha$},
-					ylabel = {$\frac{\overline{u}_2}{\frac{2}{\pi}\hat{u}_\mathrm{s}}$},
-					ylabel style = {rotate=-90}
+					clip=false,
+					xlabel={$\alpha$},
+					ylabel={$\frac{\overline{u}_2}
+								{\frac{2}{\pi}\hat{u}_\mathrm{s}}$},
+					ylabel style={rotate=-90}
 				]
-				\node at (axis cs:pi*0.65,{sin(deg(pi/2))*sin(deg(pi*0.65+pi/2))}) [anchor=east, font=\tiny, fill=white, inner sep=1pt, xshift=-1pt, yshift=-1pt] {$\beta = \pi$};
-				\foreach \b [count=\n] in {0,pi/5,pi/5*2,pi/5*3,pi/5*4, pi}
-				\addplot[domain=0:pi, samples=50, thick]{sin(deg(\b/2))*sin(deg(x+\b/2))};
-				\addplot[domain=0:pi, samples=50, thick, name path = u0]{sin(deg(0/2))*sin(deg(x+0/2))};
-				\addplot[domain=0:pi, samples=50, thick, name path = upi]{sin(deg(pi/2))*sin(deg(x+pi/2))};
-				\addplot[domain=0:pi, samples=50, thick, signaldelta, name path = uR]{(1+cos(deg(x)))/2};
-				\addplot[shadecolor, opacity=0.3] fill between[of=uR and u0];
-				\addplot[shadecolor, opacity=0.3] fill between[of=upi and u0, soft clip={domain=pi/2:pi}];
-				\node at (axis cs:pi*1/4,0) [anchor=south, font=\tiny, fill=shadecolor!30, inner sep=1pt, yshift=1pt] {$\beta = 0$};
-				\node at (axis cs:pi*1/4,{sin(deg(pi/10))*sin(deg(pi*1/4+pi/10))}) [font=\tiny, fill=shadecolor!30, inner sep=1pt] {$\beta = \frac{1}{5}\pi$};
-				\node at (axis cs:pi*1/6,{sin(deg(pi/5))*sin(deg(pi*1/6+pi/5))}) [font=\tiny, fill=shadecolor!30, inner sep=1pt] {$\beta = \frac{2}{5}\pi$};
-				\node at (axis cs:pi*1/10,{sin(deg(pi/10*3))*sin(deg(pi*1/10+pi/10*3))}) [font=\tiny, fill=shadecolor!30, inner sep=1pt] {$\beta = \frac{3}{5}\pi$};
-				\draw[-, thin] (axis cs:pi/20,{sin(deg(pi/10*4))*sin(deg(pi*1/20+pi/10*4))}) -- (axis cs:pi/3-0.15,0.9) node[anchor = west, font=\tiny, fill=white, inner sep=1pt] {$\beta = \frac{4}{5}\pi$};
-				\draw[signaldelta, thin] (axis cs:pi/2,0.5) -- (axis cs:pi/1.7,0.6) node[signaldelta, anchor = west, font=\small, fill=white, inner sep=1pt] {Ohmic load};
-				\draw[thin] (axis cs:pi/2.7,0.5) -- (axis cs:pi/1.7,0.9) node[anchor = west, font=\small, fill=white, inner sep=1pt, align = center] {Filtered load \\($u_2= \mbox{const.}$)};
-				\draw[decorate,decoration={brace,amplitude=3pt,raise=2pt},yshift=0pt] (axis cs:pi/2,-0.95) -- (axis cs:pi/2,-0.05);
-				\node at (axis cs:pi*1/2-0.1,-0.5) [font=\small, fill=white, inner sep=1pt, anchor = east, align = left] {$\overline{p}_2 < 0$\\(active load)};
+
+				% Invisible paths defining the feasible DCM region.
+				\addplot[draw=none, name path=uStart,
+					domain=0:1, samples=101]
+				({mTwoCLo(pi*(1-x))},
+				{pi/2*sin(deg(mTwoCLo(pi*(1-x))))});
+
+				\addplot[draw=none, name path=uZero,
+					domain=pi/2:pi, samples=101]
+				{pi/2*sin(deg(x))};
+
+				\addplot[draw=none, name path=uCCM,
+					domain=0:pi, samples=101]
+				{cos(deg(x))};
+
+				\addplot[draw=none, name path=uEnd,
+					domain=0:1, samples=101]
+				({mTwoCHi(pi-(pi-\betaCrit)*x)},
+				{mTwoCU(mTwoCHi(pi-(pi-\betaCrit)*x),
+					pi-(pi-\betaCrit)*x)});
+
+				% Shading of the feasible DCM operating region.
+				\addplot[shadecolor, opacity=0.3] fill between[
+						of=uStart and uCCM,
+						soft clip={domain=\alphaLo:pi/2}];
+
+				\addplot[shadecolor, opacity=0.3] fill between[
+						of=uZero and uCCM,
+						soft clip={domain=pi/2:\alphaHi}];
+
+				\addplot[shadecolor, opacity=0.3] fill between[
+						of=uZero and uEnd,
+						soft clip={domain=\alphaHi:pi}];
+
+				% DCM: plot only feasible firing angles for each beta.
+				\foreach \b in {pi/5,2*pi/5,3*pi/5,4*pi/5}{
+						\addplot[domain=0:1, samples=101, thick]
+						({mTwoCLo(\b)
+							+(min(pi,mTwoCHi(\b))-mTwoCLo(\b))*x},
+						{mTwoCU(mTwoCLo(\b)
+							+(min(pi,mTwoCHi(\b))-mTwoCLo(\b))*x,\b)});
+					}
+
+				% Zero-current limit, CCM/BCM, and ohmic load.
+				\addplot[domain=pi/2:pi, samples=101, thick, dashed]
+				{pi/2*sin(deg(x))};
+
+				\addplot[domain=0:pi, samples=101, thick]
+				{cos(deg(x))};
+
+				\addplot[domain=0:pi, samples=101, thick, signaldelta]
+				{(1+cos(deg(x)))/2};
+
+				% Curve annotations.
+				\node at (axis cs:pi*0.68,
+					{pi/2*sin(deg(pi*0.68))})
+					[anchor=south west, font=\tiny, fill=white,
+						inner sep=1pt, yshift=2pt]
+					{$\beta\to0$};
+
+				\node at (
+				axis cs:{mTwoCLo(4*pi/5)-0.10},
+				{mTwoCU(mTwoCLo(4*pi/5),4*pi/5)}
+				) [anchor=east, font=\tiny, inner sep=1pt]
+				{$\beta=\frac{4}{5}\pi$};
+
+				\node at (
+				axis cs:{mTwoCLo(3*pi/5)-0.09},
+				{mTwoCU(mTwoCLo(3*pi/5),3*pi/5)}
+				) [anchor=east, font=\tiny, inner sep=1pt]
+				{$\beta=\frac{3}{5}\pi$};
+
+				\node at (
+				axis cs:{mTwoCLo(2*pi/5)-0.08},
+				{mTwoCU(mTwoCLo(2*pi/5),2*pi/5)}
+				) [anchor=east, font=\tiny, inner sep=1pt]
+				{$\beta=\frac{2}{5}\pi$};
+
+				\node at (
+				axis cs:{mTwoCLo(pi/5)-0.07},
+				{mTwoCU(mTwoCLo(pi/5),pi/5)}
+				) [anchor=east, font=\tiny, inner sep=1pt, yshift=3pt]
+				{$\beta=\frac{1}{5}\pi$};
+
+				\node at (axis cs:pi*0.65,{cos(deg(pi*0.65))})
+					[anchor=north east, font=\tiny, fill=white,
+						inner sep=1pt]
+					{$\beta=\pi$};
+
+				\draw[signaldelta, thin]
+				(axis cs:0.03+pi*0.72,{0.03+(1+cos(deg(pi*0.72)))/2})
+					-- (axis cs:pi*1.03,0.25)
+					node[signaldelta, anchor=west, font=\small,
+						fill=white, inner sep=1pt]
+					{Ohmic load};
+
+				\draw[thin]
+				(axis cs:pi*0.72,0.70)
+				-- (axis cs:pi*1.03,1.35)
+				node[anchor=west, font=\small, fill=white,
+					inner sep=1pt, align=center]
+				{Filtered load\\($u_2=\mbox{const.}$)};
+
+				\draw[decorate,
+					decoration={brace,amplitude=3pt,raise=2pt}]
+				(axis cs:pi/2,-1.15)
+				-- (axis cs:pi/2,-0.05);
+
+				\node at (axis cs:pi/2-0.1,-0.60)
+				[font=\small, fill=white, inner sep=1pt,
+					anchor=east, align=left]
+				{$\overline{p}_2<0$\\(active load)};
+
 			\end{axis}
 		\end{tikzpicture}
-		\caption{M2C output voltage overview}
+		\caption{M2C output voltage overview (shaded area: feasible DCM operation; during DCM $\alpha>\pi$ is possible but not shown here for sake of simplicity)}
 		\label{fig:M2C_output_voltage_overview}
 	\end{figure}
 \end{frame}
@@ -784,13 +907,13 @@
 	\frametitle{M2C: complex power analysis (cont.)}
 	Based on the setup form \figref{fig:M2C_inputs} one can observe that the \hl{phase angle} $\varphi^{(1)}$ between the input voltage $u_1(t)$ and the fundamental input current $i^{(1)}_1(t)$ is given by the \hl{firing angle} $\alpha$:
 	$$
-		\varphi^{(1)} = \alpha.
+		\varphi^{(1)} = \varphi_i^{(1)} - \varphi_u^{(1)}= \alpha.
 	$$\pause
 	Considering the center-tapped transformer, the \hl{input current fundamental amplitude} is
 	\begin{equation}
-		i^{(1)}_1 = \frac{4}{\pi} \frac{1}{2}\frac{N_2}{N_1} I_2 = \frac{2}{\pi} \frac{N_2}{N_1} I_2,
+		\hat{i}^{(1)}_1 = \frac{4}{\pi} \frac{1}{2}\frac{N_2}{N_1} I_2 = \frac{2}{\pi} \frac{N_2}{N_1} I_2,
 	\end{equation}
-	where $I_2$ is constant output current and $\nicefrac{4}{\pi}$ represents the first Fourier coefficient of the \hl{square-shaped input current} $i_1(t)$. \pause The latter is formed by the thyristors applying the positive and negative output current to the transformer's secondary side. \pause The RMS value of the fundamental component $I^{(1)}_1$ and the RMS value of the input current $I_1$ are
+	where $I_2$ is constant output current and $\nicefrac{4}{\pi}$ represents the fundamental amplitude of the \hl{square-shaped input current} $i_1(t)$. \pause The latter is formed by the thyristors applying the positive and negative output current to the transformer's secondary side. \pause The RMS value of the fundamental component $I^{(1)}_1$ and the RMS value of the input current $I_1$ are
 	\begin{equation}
 		I^{(1)}_1 = \frac{\sqrt{2}}{\pi} \frac{N_2}{N_1} I_2, \qquad I_1 = \frac{1}{2}\frac{N_2}{N_1} I_2.
 	\end{equation}\pause
@@ -829,7 +952,7 @@
 	\frametitle{M2C: reactive power diagram}
 	Rewriting the fundamental apparent power in terms of the active and reactive power yields:
 	\begin{equation}
-		\left(S_1^{(1)}\right)^2 = \left(P_1\vphantom{Q_1^{(1)}}\right)^2 + \left(Q_1^{(1)}\right)^2 = I_2^2 \hat{u}^2_\mathrm{s0}  \quad \Leftrightarrow \left(\frac{Q_1^{(1)}}{I_2 \hat{u}_\mathrm{s0}}\right)^2 + \left(\frac{P_1^2}{I_2 \hat{u}_\mathrm{s0}}\vphantom{\frac{Q_1^{(1)}}{I_2 \hat{u}_\mathrm{s0}}}\right)^2 = 1.
+		\left(S_1^{(1)}\right)^2 = \left(P_1\vphantom{Q_1^{(1)}}\right)^2 + \left(Q_1^{(1)}\right)^2 = I_2^2 \hat{u}^2_\mathrm{s0}  \quad \Leftrightarrow \left(\frac{Q_1^{(1)}}{I_2 \hat{u}_\mathrm{s0}}\right)^2 + \left(\frac{P_1}{I_2 \hat{u}_\mathrm{s0}}\vphantom{\frac{Q_1^{(1)}}{I_2 \hat{u}_\mathrm{s0}}}\right)^2 = 1.
 	\end{equation}\pause
 	Inserting $P_1 = I_2 \hat{u}_\mathrm{s0} \cos(\alpha)$ from \eqref{eq:active_power_M2C_output} finally yields the following circular equation
 	\begin{equation}
@@ -844,53 +967,44 @@
 \begin{frame}[c]
 	\frametitle{M2C: reactive power diagram (cont.)}
 	\begin{figure}
-		% Note: Ensure \usepackage{pgfplots} and \usetikzlibrary{math} are in your preamble
 		\begin{tikzpicture}
-			\tikzmath{
-				real \ac, \i2, \ic;
-				\i2 = 1; % load current
-				\ic = 9; % commutation current
-				\ac = 180 - acos(\i2/\ic -1); % firing angle margin for commutation
-			}
 			\begin{axis}[
 					width=0.7\textwidth,
-					height=0.9\textheight,
+					height=0.85\textheight,
 					axis x line=middle,
 					axis y line=middle,
 					xmin=-1.1, xmax=1.1,
 					ymin=0, ymax=1.1,
-					xtick={-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1},
-					ytick={0, 0.25, 0.5, 0.75, 1},
-					yticklabels={$0$, $0.25$, $0.5$, $0.75$, },
+					xtick={-1,-0.75,-0.5,-0.25,0,0.25,0.5,0.75,1},
+					ytick={0.25,0.5,0.75,1},
 					xlabel={$\frac{\overline{u}_2}{\hat{u}_\mathrm{s0}}=\cos(\alpha)$},
 					ylabel={$\frac{Q_1^{(1)}}{S_1^{(1)}}$},
 					xlabel style={anchor=west},
 					ylabel style={anchor=south},
 					grid=both,
 					axis equal image,
-					clip = false,
+					clip=false,
 				]
-				\addplot[domain=0:180, samples=100, smooth, thick, name path = A] ({cos(x)}, {sin(x)});
-				\draw[dashed] (axis cs:0,0) -- (axis cs:{1.1*cos(\ac)},{1.1*sin(\ac)});
-				\draw[dashed] (axis cs:0,0) -- (axis cs:{-1.1*cos(\ac)},{1.1*sin(\ac)});
-				\fill[fill opacity=0.3,fill=shadecolor] (axis cs:0,0) -- (axis cs:{cos(\ac)}, {sin(\ac)}) arc (\ac:{180-\ac}:1) -- cycle;
-				\draw [<->] (axis cs:0.6,0) arc [radius=0.6,start angle=0,end angle=\ac];
-				\draw [<->] (axis cs:-0.6,0) arc [radius=0.6,start angle=180,end angle=180-\ac];
-				\draw (axis cs:0.6,0.125) node[anchor=west]{$\kappa$};
-				\draw (axis cs:-0.6,0.125) node[anchor=east]{$\kappa$};
-				\draw[thin] (axis cs:0.6,0.6) -- (axis cs:1.15,0.75) node[anchor = west, align=left, font=\small] {Achievable operation\\range};
-				\draw[thin] (axis cs:-0.88,0.125) -- (axis cs:-1.15,0.25) node[anchor = east, align=right, font=\small] {Commutation\\ margin};
-				\draw[thin] (axis cs:0.88,0.125) -- (axis cs:1.15,0.25) node[anchor = west, align=right, font=\small] {Overlap voltage loss};
-				\draw[->, dashed, thick] (axis cs:{cos(65)},{sin(65)}) -- (axis cs:{cos(65)},{0});
-				\draw[->, dashed, thick] (axis cs:{cos(65)},{sin(65)}) -- (axis cs:{0},{sin(65)});
+				\addplot[domain=0:180, samples=101, smooth, thick]
+				({cos(x)},{sin(x)});
 
-				\draw[thick] (axis cs:0,0) -- (axis cs:{cos(65)},{sin(65)});
-				\draw [<->] (axis cs:0.25,0) arc [radius=0.25,start angle=0,end angle=65];
+				\draw[->,dashed,thick] (axis cs:{cos(65)},{sin(65)})
+				-- (axis cs:{cos(65)},0);
+				\draw[->,dashed,thick] (axis cs:{cos(65)},{sin(65)}) -- (axis cs:{0},{sin(65)});
+				\draw[thick] (axis cs:0,0)
+				-- (axis cs:{cos(65)},{sin(65)});
+				\draw[<->] (axis cs:0.25,0)
+				arc[radius=0.25,start angle=0,end angle=65];
 				\node at (axis cs:0.21,0.21) {$\alpha$};
-				\node[anchor = east, xshift=-1.5pt] at (axis cs:0,1.05) {$1$};
+
+				\node[font=\small,align=center] at (axis cs:-0.55,0.27)
+				{Inverter\\operation};
+				\node[font=\small,align=center] at (axis cs:0.69,0.27)
+				{Rectifier\\operation};
 			\end{axis}
 		\end{tikzpicture}
-		\caption{Fundamental reactive power demand at some constant output current}
+		\caption{Fundamental reactive power demand at constant output current
+			and instantaneous commutation}
 		\label{fig:M2C_reactive_power_demand}
 	\end{figure}
 \end{frame}
@@ -941,7 +1055,7 @@
 					to [thyristor, l=$T_1$] ++(0.75,0)
 					to [short, i=$i_{T_1}(t)$] ++(1.25,0)
 					to [short, -*] ++(0,-1) coordinate (B)
-					to [short, i=$i_2$] ++(1,0)
+					to [short, i=$I_2$] ++(1,0)
 					(A) to [short] ++(0,-1)
 					to [short] ++(0.5,0)
 					to [vsource, v_<=$u_{s,2}(t)$] ++(1,0)
@@ -965,7 +1079,7 @@
 						xtick={0, pi/16, pi/8, 3*pi/16, pi/4},
 						xticklabels={$0$,$\frac{1}{16}\pi$, $\frac{1}{8}\pi$, $\frac{3}{16}\pi$, $\frac{1}{4}\pi$},
 						ytick={0, 1},
-						yticklabels={$0$, $i_2$},
+						yticklabels={$0$, $I_2$},
 						xlabel={$ \omega t$},
 						ylabel={$i(t)$},
 						xlabel style = {at={(axis description cs:1,0)},anchor=west},
@@ -992,7 +1106,7 @@
 							to [thyristor, l=$T_1$] ++(0.75,0)
 							to [short, i=$i_{T_1}(t)$] ++(1.25,0)
 							to [short, -*] ++(0,-1) coordinate (B)
-							to [short, i=$i_2$] ++(1,0)
+							to [short, i=$I_2$] ++(1,0)
 							(A) to [short] ++(0,-1)
 							to [short] ++(0.5,0)
 							to [vsource, v_<=$u_{s,2}(t)$] ++(1,0)
@@ -1019,7 +1133,7 @@
 								xtick={0, pi/16, pi/8, 3*pi/16, pi/4},
 								xticklabels={$0$,$\frac{1}{16}\pi$, $\frac{1}{8}\pi$, $\frac{3}{16}\pi$, $\frac{1}{4}\pi$},
 								ytick={0, 1},
-								yticklabels={$0$, $i_2$},
+								yticklabels={$0$, $I_2$},
 								xlabel={$ \omega t$},
 								ylabel={$i(t)$},
 								xlabel style = {at={(axis description cs:1,0)},anchor=west},
@@ -1044,13 +1158,13 @@
 	\frametitle{Commutation (cont.)}
 	\onslide<1->{So far we have considered an idealized, instantaneous commutation of the thyristors. In practice, the commutation process is not instantaneous and the \hl{thyristors overlap} for a certain period due to the \hl{commutation inductance} $L_\mathrm{c}$, which can originate from:}
 	\begin{itemize}
-		\item<2-> Stray inductance of the feeding transformer,
+		\item<2-> Leakage inductance of the feeding transformer,
 		\item<3-> Parasitic inductance of the thyristor package,
 		\item<4-> Parasitic inductance of the circuit layout.
 	\end{itemize}
 	\onslide<5->{Kirchhoff's voltage law for the \hl{commutation loop} yields}
 	\begin{equation}
-		\onslide<5->{u_{\mathrm{c}}(t) = u_{\mathrm{s},1}(t) - u_{\mathrm{s},2}(t)}\onslide<6->{ = 2L_\mathrm{c}\frac{\mathrm{d}}{\mathrm{d}t}i_{T_2}(t) = -2L_\mathrm{c}\frac{\mathrm{d}}{\mathrm{d}t}i_{T_1}(t)}
+		\onslide<5->{u_{\mathrm{c}}(t) = u_{\mathrm{s},1}(t) - u_{\mathrm{s},2}(t)}\onslide<6->{ = 2L_\mathrm{c}\frac{\mathrm{d}}{\mathrm{d}t}i_{T_1}(t) = -2L_\mathrm{c}\frac{\mathrm{d}}{\mathrm{d}t}i_{T_2}(t)}
 		\label{eq:commutation_voltage_M2C}
 	\end{equation}
 	\onslide<6->{with the commutation voltage $u_{\mathrm{c}}(t)$ and the thyristor currents $i_{T_1}(t)$ and $i_{T_2}(t)$.}
@@ -1064,15 +1178,15 @@
 	\onslide<1->{From \eqref{eq:commutation_voltage_M2C} the thyristor currents can be expressed as}
 	\begin{equation*}
 		\begin{split}
-			\onslide<1->{i_{T_1}(t) & = i_{T_1}(k\pi+\alpha) - \frac{1}{2L_\mathrm{c}\omega}\int_{k\pi+\alpha}^{\omega t} u_{\mathrm{c}}(\tau) \mathrm{d}\tau} \onslide<2->{= i_{T_1}(k\pi+\alpha) + \frac{u_\mathrm{s}}{L_\mathrm{c}\omega}\left(\cos(k\pi+ \alpha)-\cos(\omega t)\right),\\}
-			\onslide<1->{i_{T_2}(t) & = i_{T_2}(k\pi+\alpha) + \frac{1}{2L_\mathrm{c}\omega}\int_{k\pi+\alpha}^{\omega t} u_{\mathrm{c}}(\tau) \mathrm{d}\tau} \onslide<2->{= i_{T_2}(k\pi+\alpha) - \frac{u_\mathrm{s}}{L_\mathrm{c}\omega}\left(\cos(k\pi+ \alpha)-\cos(\omega t)\right).}
+			\onslide<1->{i_{T_1}(\omega t) & = i_{T_1}(k\pi+\alpha) + \frac{1}{2L_\mathrm{c}\omega}\int_{k\pi+\alpha}^{\omega t} u_{\mathrm{c}}(\tau) \mathrm{d}\tau} \onslide<2->{= i_{T_1}(k\pi+\alpha) + \frac{\hat{u}_\mathrm{s}}{L_\mathrm{c}\omega}\left(\cos(k\pi+ \alpha)-\cos(\omega t)\right),\\}
+			\onslide<1->{i_{T_2}(\omega t) & = i_{T_2}(k\pi+\alpha) - \frac{1}{2L_\mathrm{c}\omega}\int_{k\pi+\alpha}^{\omega t} u_{\mathrm{c}}(\tau) \mathrm{d}\tau} \onslide<2->{= i_{T_2}(k\pi+\alpha) - \frac{\hat{u}_\mathrm{s}}{L_\mathrm{c}\omega}\left(\cos(k\pi+ \alpha)-\cos(\omega t)\right).}
 		\end{split}
 	\end{equation*}
 	\onslide<3->{Here, $i_{T_1}(k\pi+\alpha)$ and $i_{T_2}(k\pi+\alpha)$ are the thyristor currents at the beginning of the commutation process during the $k$-th half cycle. One can distinguish two cases:}
 	\begin{equation*}
 		\begin{alignedat}{3}
-			\onslide<3->{i_{T_1}(k\pi+\alpha) & = 0, \quad i_{T_2}(k\pi+\alpha)   & =i_2, \quad & \mbox{commutation from $T_2$ to $T_1$},\\}
-			\onslide<4->{i_{T_1}(k\pi+\alpha) & = i_2, \quad i_{T_2}(k\pi+\alpha) & = 0, \quad  & \mbox{commutation from $T_1$ to $T_2$}.}
+			\onslide<3->{i_{T_1}(k\pi+\alpha) & = 0, \quad i_{T_2}(k\pi+\alpha)   & =I_2, \quad & \mbox{commutation from $T_2$ to $T_1$},\\}
+			\onslide<4->{i_{T_1}(k\pi+\alpha) & = I_2, \quad i_{T_2}(k\pi+\alpha) & = 0, \quad  & \mbox{commutation from $T_1$ to $T_2$}.}
 		\end{alignedat}
 	\end{equation*}
 	\onslide<5->{The commutation process ends when the thyristor currents reach $i_2$ and zero, respectively.}
@@ -1083,22 +1197,22 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[c]
 	\frametitle{Commutation: overlap angle and feasible firing angle range}
-	\onslide<1->{To determine the \hl{commutation overlap angle} $\kappa$, we consider $k=0$ and the commutation from $T_2$ to $T_1$, that is, $i_{T_1}(\alpha) = 0$.} \onslide<2->{The commutation ends when $i_{T_1}(\alpha+\kappa) = i_2$, which yields
+	\onslide<1->{To determine the \hl{commutation overlap angle} $\kappa$, we consider $k=0$ and the commutation from $T_2$ to $T_1$, that is, $i_{T_1}(\alpha) = 0$.} \onslide<2->{The commutation ends when $i_{T_1}(\alpha+\kappa) = I_2$, which yields
 			\begin{equation}
-				i_{T_1}(\alpha+\kappa) = i_2 \stackrel{!}{=} \frac{u_\mathrm{s}}{L_\mathrm{c}\omega}\left(\cos(\alpha)-\cos(\alpha+\kappa)\right).
+				i_{T_1}(\alpha+\kappa) = I_2 \stackrel{!}{=} \frac{\hat{u}_\mathrm{s}}{L_\mathrm{c}\omega}\left(\cos(\alpha)-\cos(\alpha+\kappa)\right).
 			\end{equation}}%
 	\onslide<3->{ Solving for the overlap angle $\kappa$ results in
 			\begin{equation}
-				\kappa = \arccos\left(\cos(\alpha) - \frac{i_2L_\mathrm{c}\omega}{u_\mathrm{s}}\right) - \alpha.
+				\kappa = \arccos\left(\cos(\alpha) - \frac{I_2L_\mathrm{c}\omega}{\hat{u}_\mathrm{s}}\right) - \alpha.
 				\label{eq:overlap_angle_M2C}
 			\end{equation}}%
 	\onslide<4->{To ensure a successful commutation $\alpha+\kappa < \pi$ must hold: Otherwise the commutation voltage changes its sign and the commutation fails. Hence, the \hl{achievable firing angle} is determined by
 			\begin{equation}
-				\alpha + \kappa  < \pi \quad \Leftrightarrow \quad \arccos\left(\cos(\alpha) - \frac{i_2L_\mathrm{c}\omega}{u_\mathrm{s}}\right) < \pi
+				\alpha + \kappa  < \pi \quad \Leftrightarrow \quad \arccos\left(\cos(\alpha) - \frac{I_2L_\mathrm{c}\omega}{\hat{u}_\mathrm{s}}\right) < \pi
 			\end{equation}}%
 	\onslide<5->{leading to
 			\begin{equation}
-				\alpha < \arccos\left( \frac{i_2L_\mathrm{c}\omega}{u_\mathrm{s}} - 1\right).
+				\alpha < \arccos\left( \frac{I_2L_\mathrm{c}\omega}{\hat{u}_\mathrm{s}} - 1\right).
 			\end{equation}}
 \end{frame}
 
@@ -1139,9 +1253,9 @@
 				% Phase voltages
 				\addplot[domain=0:5*pi/4, samples=50, signalgamma, dashed]{sin(deg(x))};
 				\addplot[domain=0:5*pi/4, samples=50, signalbeta, dashed]{-sin(deg(x))};
-				\node at (axis cs:pi*1.2,{-sin(deg(pi*1.2))}) [signalbeta, fill=white,inner sep=1pt] {$u_{s,2}$};
-				\node at (axis cs:pi*1.2,{sin(deg(pi*1.2))}) [signalgamma, fill=white,inner sep=1pt] {$u_{s,1}$};
-				\node at (axis cs:\a2,-0.5) [signalalpha, fill=white,inner sep=2pt, anchor = east] {$u_2(t)$};
+				\node at (axis cs:pi*1.2,{-sin(deg(pi*1.2))}) [signalbeta, fill=white,inner sep=1pt] {$u_{\mathrm{s},2}$};
+				\node at (axis cs:pi*1.2,{sin(deg(pi*1.2))}) [signalgamma, fill=white,inner sep=1pt] {$u_{\mathrm{s},1}$};
+				\node at (axis cs:\a2,-0.5) [signalalpha, fill=white,inner sep=2pt, anchor = east] {$u_\mathrm{s}(t)$};
 				% 1st commutation
 				\addplot[domain=\a1-\da:\a1+\k1+\da, samples=50, signalalpha, thick]{(x < \a1) * -sin(deg(x)) + (x > \a1+\k1)  * sin(deg(x))};
 				% 2nd commutation
@@ -1158,7 +1272,7 @@
 				\coordinate (e1) at (axis cs:\a3,1);
 				\coordinate (f1) at (axis cs:\a3+\k3,1);
 				% Currents
-				\nextgroupplot[ylabel = {$i(t)$}, xlabel = {$\omega t$}, ymin=-0.01, ymax=1.1, ytick={0, 0.5, 1},  yticklabels={$0$, $i_2/2$, $i_2$},]
+				\nextgroupplot[ylabel = {$i(t)$}, xlabel = {$\omega t$}, ymin=-0.01, ymax=1.1, ytick={0, 0.5, 1},  yticklabels={$0$, $I_2/2$, $I_2$},]
 				% 1st commutation
 				\addplot[domain=\a1-\da:\a1+\k1+\da, samples=50, signalzeta, thick]{(x < \a1) * \i2 + (x > \a1) * (x < \a1 + \k1)* (\i2 - \ic*(cos(deg(\a1))-cos(deg(x)))) + (x > \a1 + \k1)*0};
 				\addplot[domain=\a1-\da:\a1+\k1+\da, samples=50, signaldelta, thick]{(x < \a1) * 0 + (x > \a1) * (x < \a1 + \k1)* (\ic*(cos(deg(\a1))-cos(deg(x)))) + (x > \a1 + \k1)*1};
@@ -1194,7 +1308,7 @@
 			\draw[dashed, thin, visible on =<3->] (e1) -- (e2);
 			\draw[dashed, thin, visible on =<3->] (f1) -- (f2);
 		\end{tikzpicture}
-		\caption{Commutation process for different firing angles $\alpha$}
+		\caption{Four independent commutation examples for different firing angles $\alpha$}
 		\label{fig:commutation_process}
 	\end{figure}
 \end{frame}
@@ -1215,11 +1329,101 @@
 	\onslide<4->{Inserting \eqref{eq:overlap_angle_M2C} for $\kappa$ yields}
 	\begin{equation}
 		\begin{split}
-			\onslide<4->{\Delta u & = \frac{\hat{u}_\mathrm{s}}{\pi}\left[\cos(\alpha) - \cos\left(\alpha + \arccos\left(\cos(\alpha) - \frac{i_2L_\mathrm{c}\omega}{\hat{u}_\mathrm{s}}\right) - \alpha\right)\right]\\}
-			\onslide<5->{         & =\frac{i_2L_\mathrm{c}\omega}{\pi}.}
+			\onslide<4->{\Delta u & = \frac{\hat{u}_\mathrm{s}}{\pi}\left[\cos(\alpha) - \cos\left(\alpha + \arccos\left(\cos(\alpha) - \frac{I_2L_\mathrm{c}\omega}{\hat{u}_\mathrm{s}}\right) - \alpha\right)\right]\\}
+			\onslide<5->{         & =\frac{I_2L_\mathrm{c}\omega}{\pi}.}
 		\end{split}
 	\end{equation}
 	\onslide<5->{Hence, the average output voltage is deviating by $\Delta u$ due to the commutation process.}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% M2C reactive power diagram: simplified commutation overlap %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[c]
+	\frametitle{Commutation: impact on the reactive power diagram}
+	\begin{figure}
+		% Example value for the normalized commutation parameter
+		\def\commRatioDen{9} % => r = 1/9
+
+		\pgfmathsetmacro{\commRatio}{1/\commRatioDen}
+		\pgfmathsetmacro{\commAlphaLim}{acos(\commRatio-1)}
+
+		\begin{tikzpicture}[
+				declare function={
+						mTwoCP(\a,\r)=cos(\a)-\r/2;
+						mTwoCEnd(\a,\r)=acos(max(-1,min(1,cos(\a)-\r)));
+						mTwoCQ(\a,\r)=(2*rad(mTwoCEnd(\a,\r)-\a)
+						-sin(2*mTwoCEnd(\a,\r))+sin(2*\a))/(4*\r);
+					}
+			]
+			\begin{axis}[
+					width=0.7\textwidth,
+					height=0.85\textheight,
+					axis x line=middle,
+					axis y line=middle,
+					xmin=-1.1, xmax=1.1,
+					ymin=0, ymax=1.1,
+					xtick={-1,-0.5,0,0.5,1},
+					ytick={0.25,0.5,0.75,1},
+					xlabel={$\frac{\overline{u}_2}{\hat{u}_{\mathrm{s}0}}$},
+					ylabel={$\frac{Q_1^{(1)}}{I_2\hat{u}_{\mathrm{s}0}}$},
+					xlabel style={anchor=west},
+					ylabel style={anchor=south},
+					grid=both,
+					axis equal image,
+					clip=false,
+				]
+
+				% Ideal reference: instantaneous commutation
+				\addplot[domain=0:180,samples=181,thick,dashed,black!55]
+				({cos(x)},{sin(x)});
+
+				% Reactive power locus with commutation overlap
+				\addplot[domain=0:\commAlphaLim,samples=181,thick,signalalpha]
+				({mTwoCP(x,\commRatio)},
+				{mTwoCQ(x,\commRatio)});
+
+				% Start and end points
+				\addplot[only marks,mark=*,mark size=1.6pt,signalalpha]
+				coordinates {
+						({mTwoCP(0,\commRatio)},{mTwoCQ(0,\commRatio)})
+						({mTwoCP(\commAlphaLim,\commRatio)},{mTwoCQ(\commAlphaLim,\commRatio)})
+					};
+
+				% Direct labels
+				\node[font=\scriptsize,anchor=west] at (axis cs:0.72,0.93)
+				{ideal};
+				\node[font=\scriptsize,anchor=west,text=signalalpha] at (axis cs:0.72,0.80)
+				{with overlap};
+
+				% alpha = 0
+				\draw[thin]
+				(axis cs:{mTwoCP(0,\commRatio)},
+				{mTwoCQ(0,\commRatio)})
+				-- (axis cs:0.63,0.46)
+				node[anchor=east,font=\scriptsize,align=right]
+				{$\alpha=0$\\
+					$\overline{u}_2/\hat{u}_{\mathrm{s}0}=1-r/2$};
+
+				% limit
+				\draw[thin]
+				(axis cs:{mTwoCP(\commAlphaLim,\commRatio)},
+				{mTwoCQ(\commAlphaLim,\commRatio)})
+				-- (axis cs:-0.60,0.50)
+				node[anchor=west,font=\scriptsize,align=left]
+				{$\alpha=\alpha_{\max}$\\
+					$\alpha+\kappa=\pi$};
+
+				% parameter note
+				\node[font=\scriptsize,align=center,fill=white,inner sep=1pt] at (axis cs:0,0.10)
+				{$r=\frac{I_2L_{\mathrm c}\omega}{\hat{u}_{\mathrm s}}=\frac{1}{\commRatioDen}$};
+
+			\end{axis}
+		\end{tikzpicture}
+		\caption{Fundamental reactive power demand with commutation
+			overlap at constant output current}
+		\label{fig:M2C_reactive_power_demand_commutation}
+	\end{figure}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1307,7 +1511,7 @@
 						\addplot[shadecolor, opacity=0.3] fill between[of=C and avg, soft clip={domain=0:pi/6+\a}];
 					\end{axis}
 				\end{tikzpicture}
-				\caption{Examplary firing angle for the M3C converter}
+				\caption{Exemplary firing angle for the M3C converter}
 				\label{fig:firing_angle_M3C}
 			\end{figure}
 		\end{column}
@@ -1323,11 +1527,11 @@
 		\begin{circuitikz}
 			\def\vd{1.5cm} % vertical distance AC sources
 			\def\hd{1.5cm} % horizontal distance diode bridge
-			\def\h1d{6.0cm} % horizontal position first diode string
+			\def\h1d{5.0cm} % horizontal position first diode string
 			% Voltage sources and neutral connection
-			\draw (0,0) to [sinusoidal voltage source, v^<=$u_{1\mathrm{a}}$] ++(1.5, 0) to [L] ++(1.75, 0) to [short, i=$i_{1\mathrm{a}}(t)$]++(0.75,0) -- ++(0.25,0) coordinate (A);
-			\draw (0,-1*\vd) to [sinusoidal voltage source, v^<=$u_{1\mathrm{b}}$] ++(1.5, 0) to [L] ++(1.75, 0) to [short, i=$i_{1\mathrm{b}}(t)$]++(0.75,0) -- ++(0.25,0) coordinate (B);
-			\draw (0,-2*\vd) to [sinusoidal voltage source, v^<=$u_{1\mathrm{c}}$] ++(1.5,0) to [L] ++(1.75, 0) to [short, i=$i_{1\mathrm{c}}(t)$]++(0.75,0) -- ++(0.25,0) coordinate (C);
+			\draw (0,0) to [sinusoidal voltage source, v^<=$u_{1\mathrm{a}}$] ++(1.5, 0)  to [short, i=$i_{1\mathrm{a}}(t)$]++(0.75,0) -- ++(0.25,0) coordinate (A);
+			\draw (0,-1*\vd) to [sinusoidal voltage source, v^<=$u_{1\mathrm{b}}$] ++(1.5, 0)  to [short, i=$i_{1\mathrm{b}}(t)$]++(0.75,0) -- ++(0.25,0) coordinate (B);
+			\draw (0,-2*\vd) to [sinusoidal voltage source, v^<=$u_{1\mathrm{c}}$] ++(1.5,0)  to [short, i=$i_{1\mathrm{c}}(t)$]++(0.75,0) -- ++(0.25,0) coordinate (C);
 			\draw (0,0) to [short, -*] ++(0,-1.5) to [short] ++(0,-1.5);
 
 			%thyristor bridge
@@ -1340,14 +1544,14 @@
 			\draw (\h1d+2*\hd,-4.25) coordinate (D6bot) to [thyristor, name=D6] ++(0,1.25) to [short] (\h1d+2*\hd, 0);
 			\draw (B -| D3) to [crossing, *-, mirror] ++(-2*\hd,0) -- (B);
 			\draw (C -| D5) to [short, *-] ++(-\hd/2,0) to [crossing, mirror] ++(-\hd,0) to [crossing, mirror] ++(-\hd,0) -- (C);
-			\draw (D1top) to [short, -*] (D3top) to [short, -*] (D5top) to [short, i=$i_2(t)$] ++(2,0) to [R, l=$R$, name = R] (D6bot -| \tikztostart) to (D6bot);
+			\draw (D1top) to [short, -*] (D3top) to [short, -*] (D5top) to [short, i={$i_2(t)=I_2$}] ++(2,0) to [I, name=Iload] (D6bot -| \tikztostart) to (D6bot);
 			\draw (D2bot) to [short, -*] (D4bot) to [short, -*] (D6bot);
-			\draw ($(D5top)!.3!(D5top -| R)$) to [open, v^>=$u_2(t)$, voltage = straight] ($(D6bot)!.3!(D6bot -| R)$);
+			\draw ($(D5top)!.3!(D5top -| Iload)$) to [open, v^>=$u_2(t)$, voltage = straight] ($(D6bot)!.3!(D6bot -| Iload)$);
 			\draw (A) to [open, v^>=$u_{1\mathrm{ab}}(t)$, voltage = straight] (B);
 			\draw (B) to [open, v^>=$u_{1\mathrm{bc}}(t)$, voltage = straight] (C);
 			\draw (-0.5,-2*\vd) to [open, v^>=$u_{1\mathrm{ca}}(t)$, voltage = straight] (-0.5,0);
 		\end{circuitikz}
-		\caption{B6C topology with line chokes and a resistive load}
+		\caption{B6C topology with constant current load}
 		\label{fig:B6C_topology}
 	\end{figure}
 \end{frame}
@@ -1366,11 +1570,11 @@
 						           & = \hat{u}\frac{p}{\pi}\sin\left(\frac{\pi}{p}\right)\cos(\alpha\vphantom{\frac{\pi}{p}}).}
 			\end{align}%
 			\onslide<3->{
-					Here, the maximum achievable voltage
+					Here, the maximum achievable voltage is
 					\begin{equation}
-						\max_{\alpha} \overline{u}_2 = \hat{u}\frac{p}{\pi}\sin\left(\nicefrac{\pi}{p}\right)
+						\max_{\alpha} \overline{u}_2 = \hat{u}\frac{p}{\pi}\sin\left(\nicefrac{\pi}{p}\right).
 					\end{equation}
-					increases with the number of pulses $p$.}
+				}
 		\end{column}
 		\begin{column}{0.5\textwidth}
 			\begin{figure}
@@ -1422,19 +1626,19 @@
 	\frametitle{Section summary}
 	This section provided an introduction to thyristor-based converters. The key takeaways are:
 	\begin{itemize}
-		\item<2-> In contrast to diode-based rectifiers:
+		\item<2-> In contrast to diode-based rectifiers, thyristor-based converters
 		      \begin{itemize}
-			      \item<2-> Are \hl{controllable by varying the firing angle} $\alpha$ (within its feasible range).
-			      \item<3-> Can transfer power in both directions (rectifier and inverter operation).
+			      \item<2-> Are \hl{controllable by varying the firing angle} $\alpha$ (within its feasible range) and
+			      \item<3-> Can transfer power in both directions (rectifier and inverter operation -- if load allows).
 		      \end{itemize}
-		\item<4-> Likewise diode-based rectifiers:
+		\item<4-> Likewise diode-based rectifiers, they
 		      \begin{itemize}
-			      \item<4-> Introduce harmonics in the output voltage and input current (i.e., require filters).
-			      \item<5-> Typically, do not operate at unity power factor (require reactive power).
+			      \item<4-> Introduce harmonics in the output voltage and input current (i.e., require filters),
+			      \item<5-> Typically do not operate at unity power factor (require reactive power), and
 			      \item<6-> Are \hl{line-commutated}, as the external grid voltage is required to achieve the commutation.
 		      \end{itemize}
 	\end{itemize}
-	\onslide<7->{Previous analyses based on diodes or thyristor-based converters were dealt with in varying detail level, but as they can be transferred analogously they are not explicitly shown due to time constraints.}\onslide<8->{ In addition, there are further interesting thyristor-based applications such as}
+	\onslide<7->{The analysis methods introduced for diode-based converters can also be applied to thyristor-based converters. Additional details are omitted here for brevity.}\onslide<8->{ In addition, there are further interesting thyristor-based applications such as}
 	\begin{itemize}
 		\item<8-> four quadrant thyristor converters (e.g., \href{https://en.wikipedia.org/wiki/Cycloconverter}{cycloconverters}) covering both voltage and current polarities,
 		\item<9-> specialized stacked topologies for \href{https://en.wikipedia.org/wiki/High-voltage_direct_current}{high-voltage DC transmission}.
